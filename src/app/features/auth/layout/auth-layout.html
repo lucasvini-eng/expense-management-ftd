@@ -1,0 +1,58 @@
+<div class="shell">
+  <div class="panel">
+    <header class="hero">
+      <svg class="rings" viewBox="0 0 220 220" aria-hidden="true">
+        <circle cx="220" cy="0" r="210" /><circle cx="220" cy="0" r="192" />
+        <circle cx="220" cy="0" r="174" /><circle cx="220" cy="0" r="156" />
+        <circle cx="220" cy="0" r="138" />
+      </svg>
+      <div class="brand">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 19v-7M10 19V8M15 19v-9M20 19V4" /></svg>
+        </span>
+        Expense Management - EM
+      </div>
+      <div class="headline">
+        <p class="eyebrow">Gestão de despesas</p>
+        <h1>Visualize seus gastos <br />e reduza custos <br />desnecessários.</h1>
+      </div>
+    </header>
+
+    <section class="insight" aria-label="Exemplo do painel de despesas">
+      <p class="eyebrow">Gestão de despesas</p>
+      <p class="lead">Organize as despesas do seu negócio e veja <br />onde é possível economizar.</p>
+
+      <div class="chart">
+        <div class="chart-head">
+          <div>
+            <span class="chart-label">Despesas em junho</span>
+            <strong>R$ 2.464,00</strong>
+          </div>
+          <span class="badge">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5l4 4 3-3 5 5M10 11h4V7" /></svg>
+            12% a menos vs. maio
+          </span>
+        </div>
+        <ul class="bars" aria-hidden="true">
+          @for (bar of bars; track bar.month) {
+            <li [class.current]="$last">
+              <span [style.height.px]="bar.height"></span>{{ bar.month }}
+            </li>
+          }
+        </ul>
+      </div>
+
+      <p class="panel-footer"><b>PARA MEIs E PEQUENAS EMPRESAS</b><span>DADOS ILUSTRATIVOS</span></p>
+    </section>
+  </div>
+
+  <main>
+    <nav class="tabs" aria-label="Acesso">
+      <a routerLink="/auth/login" routerLinkActive="active" ariaCurrentWhenActive="page">Entrar</a>
+      <a routerLink="/auth/register" routerLinkActive="active" ariaCurrentWhenActive="page">Criar conta</a>
+    </nav>
+    <div class="content"><router-outlet /></div>
+  </main>
+
+  <footer><a routerLink="/privacidade">Política de privacidade</a></footer>
+</div>
